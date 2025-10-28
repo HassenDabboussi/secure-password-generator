@@ -10,6 +10,7 @@
     <title>Document</title>
 </head>
 <body>
+    <p id = "error-spot"></p>
     <div class="main-container">
         <div class="header">
             <h1 id="upper-header">Generate a</h1>
@@ -18,14 +19,18 @@
         </div>
         <div class="operations">
             <button class="btn" onclick="generatePasswords()">Generate passwords</button>
+            <div class="length-input">
+                <label for="">Password Length: </label>
+                <input type="number" name="pswd-length" id="pswd-length" value="12">
+            </div>
         </div>
         <div>
             <hr>
         </div>
         
         <div class="output">
-            <p id="output-spot-1-el" class="output-spot"></p>
-            <p id="output-spot-2-el" class="output-spot"></p>
+            <p id="output-spot-1-el" class="output-spot" onclick="copyPassword(this)"></p>
+            <p id="output-spot-2-el" class="output-spot" onclick="copyPassword(this)"></p>
         </div>
     </div>
     <script src="scripts.js"></script>

@@ -3,17 +3,36 @@ const characters = ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O"
 
 let outputSpot1El = document.getElementById("output-spot-1-el");
 let outputSpot2El = document.getElementById("output-spot-2-el");
-let passwordLength = 17;
+let errorSpotEl = document.getElementById("error-spot");
+console.log(errorSpotEl)
+
 
 function generatePasswords(){
+    let passwordLengthEl = document.getElementById("pswd-length").value;
+    console.log(passwordLengthEl)
+    let passwordLength = parseInt(passwordLengthEl)
+    console.log(passwordLength)
     outputSpot1El.textContent = "";
     outputSpot2El.textContent = "";
-    for (i = 0; i < passwordLength + 1; i++){
-        let randomIndex1 = Math.floor(Math.random() * characters.length);
-        let randomIndex2 = Math.floor(Math.random() * characters.length);
-        outputSpot1El.textContent += characters[randomIndex1];
-        outputSpot2El.textContent += characters[randomIndex2];
+    if(passwordLength < 8 || passwordLength > 18){
+        errorSpotEl.textContent = "A secure password should at least contain 8 characters and for practicality it must contain 18 or fewer characters!"
+    } else{
+        errorSpotEl.textContent = ""
+        for (i = 0; i < passwordLength; i++){
+            let randomIndex1 = Math.floor(Math.random() * characters.length);
+            let randomIndex2 = Math.floor(Math.random() * characters.length);
+            outputSpot1El.textContent += characters[randomIndex1];
+            outputSpot2El.textContent += characters[randomIndex2];
+        }
     }
+}
+
+function copyPassword(element) {
+    navigator.clipboard.writeText(element.textContent).then(() => {
+        alert("Password copied to clipboard!");
+    }).catch(err => {
+        console.error("Failed to copy: ", err);
+    });
 }
 
 

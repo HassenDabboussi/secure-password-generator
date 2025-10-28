@@ -5,6 +5,7 @@ body {
     font-family: "Karla", sans-serif;
     font-optical-sizing: auto;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     
@@ -72,4 +73,36 @@ hr {
     justify-content: center;
     align-items: center;
     border-radius: 5px;
+}
+
+.operations{
+    display: flex;
+    justify-content: space-between;
+}
+
+.length-input{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-width: 15vw;
+}
+
+label{
+    color: rgb(170, 170, 170);
+    font-weight: bolder;
+}
+
+#pswd-length{
+    width: 47px;
+    height: 47px;
+    background-color: transparent;
+    border: 2px solid rgb(170, 170, 170);
+    border-radius: 5px;
+    color: rgb(170, 170, 170);
+    font-size: 20px;
+}
+
+#error-spot {
+    text-align: center;
+    color: red;
 }
